@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* ============================================================
+   LİMON RUHU — Tasarım Sistemi (tanıtım videosundan türetildi)
+   ============================================================ */
+@theme {
+  --color-brand: #2ea836;        /* ana yeşil (şişe + logo) */
+  --color-brand-dark: #1c7a27;
+  --color-brand-light: #5fc566;
+  --color-lemon: #f5d400;        /* limon sarısı aksan */
+  --color-lemon-dark: #e0bd00;
+  --color-sky: #dcf0fa;          /* açık gökyüzü mavisi (arka plan) */
+  --color-sky-deep: #b9e2f4;
+  --color-accent: #e11d2a;       /* kırmızı vurgu ("Leke Mi?") */
+  --color-ink: #0f2e1f;          /* koyu metin */
+  --color-muted: #5b6b62;
+
+  --font-display: var(--font-poppins);
+  --font-sans: var(--font-poppins);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f2e1f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-poppins), system-ui, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Marka yardımcı sınıfları */
+.bg-sky-gradient {
+  background: linear-gradient(160deg, var(--color-sky) 0%, #eef9fe 55%, #ffffff 100%);
+}
+.shadow-brand {
+  box-shadow: 0 18px 40px -18px rgba(46, 168, 54, 0.55);
+}
+.shadow-soft {
+  box-shadow: 0 10px 30px -12px rgba(15, 46, 31, 0.18);
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-floaty {
+  animation: floaty 4s ease-in-out infinite;
+}
