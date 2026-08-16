@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { site } from "@/content/site";
 import { Star } from "./Icons";
 
@@ -17,9 +18,9 @@ export function ProductShowcase() {
             <Image
               src={product.image}
               alt={product.name}
-              width={800}
-              height={800}
-              className="w-full h-auto max-h-[420px] object-contain"
+              width={912}
+              height={1163}
+              className="mx-auto h-auto w-auto max-h-[420px] object-contain"
             />
           </div>
 
@@ -35,21 +36,15 @@ export function ProductShowcase() {
 
             <p className="mt-4 text-muted leading-relaxed">{product.longDesc}</p>
 
-            <div className="mt-5 flex flex-wrap gap-2">
-              {product.sizes.map((s) => (
-                <span key={s} className="rounded-full border-2 border-brand/30 text-brand-dark font-semibold text-sm px-4 py-1.5">
-                  {s}
-                </span>
-              ))}
-            </div>
+          
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href={satinAl.href} target="_blank" rel="noopener" className="rounded-full bg-brand text-white font-bold px-7 py-3.5 shadow-brand hover:bg-brand-dark transition">
+              <Link href={satinAl.href} className="rounded-full bg-brand text-white font-bold px-7 py-3.5 shadow-brand hover:bg-brand-dark transition">
                 {satinAl.label}
-              </a>
-              <a href="#video" className="rounded-full bg-white border border-sky-deep text-ink font-semibold px-7 py-3.5 hover:border-brand transition">
-                ▶ Videoyu İzle
-              </a>
+              </Link>
+              <Link href="/nerede-kullanilir" className="rounded-full bg-white border border-sky-deep text-ink font-semibold px-7 py-3.5 hover:border-brand transition">
+                Nerede Kullanılır?
+              </Link>
             </div>
           </div>
         </div>

@@ -42,6 +42,15 @@ export const Icons: Record<string, (p: IconProps) => React.ReactElement> = {
   ),
 };
 
+export function DocumentIcon({ className = "w-5 h-5" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+      <path d="M14 3v5h5M9 13h6M9 17h4" />
+    </svg>
+  );
+}
+
 export function Star({ filled = true, className = "w-4 h-4" }: { filled?: boolean; className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill={filled ? "var(--color-lemon)" : "none"} stroke="var(--color-lemon-dark)" strokeWidth="1.2">

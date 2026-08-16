@@ -3,7 +3,7 @@ import { Logo } from "./Logo";
 import { site } from "@/content/site";
 
 export function Footer() {
-  const { footer, contact, brand, nav, satinAl, product } = site;
+  const { footer, contact, brand, nav, satinAl, talep } = site;
   return (
     <footer className="bg-white border-t border-sky-deep/40">
       {/* Üst şerit: Tüketici Danışma Hattı (Asperox tarzı) */}
@@ -26,10 +26,10 @@ export function Footer() {
         <div>
           <h4 className="font-bold text-ink mb-3">Ürün</h4>
           <ul className="space-y-2 text-sm text-muted">
-            {product.sizes.map((s) => (
-              <li key={s}>Limon Ruhu {s}</li>
+            {talep.urunler.map((u) => (
+              <li key={u.ad}>Limon Ruhu {u.ad}</li>
             ))}
-            <li><a href={satinAl.href} target="_blank" rel="noopener" className="hover:text-brand">Satın Al</a></li>
+            <li><Link href={satinAl.href} className="hover:text-brand">{satinAl.label}</Link></li>
           </ul>
         </div>
 
@@ -55,9 +55,9 @@ export function Footer() {
               <a href={contact.youtube} target="_blank" rel="noopener" className="hover:text-brand">YouTube</a>
             </li>
           </ul>
-          <a href={satinAl.href} target="_blank" rel="noopener" className="mt-4 inline-block rounded-full bg-brand text-white font-bold px-6 py-2.5 shadow-brand hover:bg-brand-dark transition">
+          <Link href={satinAl.href} className="mt-4 inline-block rounded-full bg-brand text-white font-bold px-6 py-2.5 shadow-brand hover:bg-brand-dark transition">
             {satinAl.label}
-          </a>
+          </Link>
         </div>
       </div>
 

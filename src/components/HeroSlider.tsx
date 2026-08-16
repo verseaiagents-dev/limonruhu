@@ -30,29 +30,22 @@ export function HeroSlider() {
                 {s.eyebrow}
               </span>
               <h1 className="font-black leading-[0.95] tracking-tight">
-                <span className="block text-lemon text-5xl sm:text-6xl italic drop-shadow">{s.titleTop}</span>
+                <span className="block text-white text-5xl sm:text-6xl italic drop-shadow">{s.titleTop}</span>
                 <span className="block text-white text-4xl sm:text-5xl mt-1">{s.titleBottom}</span>
               </h1>
               <p className="mt-4 text-white/90 max-w-md">{s.text}</p>
-              <a
-                href={s.ctaHref || site.satinAl.href}
-                target={s.ctaHref ? undefined : "_blank"}
-                rel="noopener"
-                className="mt-6 inline-block rounded-full bg-lemon text-ink font-bold px-7 py-3.5 shadow-lg hover:brightness-105 transition"
-              >
-                {s.cta}
-              </a>
+           
             </div>
 
             <div className="relative">
-              <div className="relative rounded-2xl overflow-hidden ring-4 ring-white/20 shadow-2xl animate-floaty">
+              <div className="relative animate-floaty">
                 <Image
                   src={s.image}
                   alt={`${s.titleTop} ${s.titleBottom}`}
-                  width={1280}
-                  height={720}
+                  width={912}
+                  height={1163}
                   priority
-                  className="w-full h-auto object-cover"
+                  className="mx-auto h-auto w-full max-w-[320px] object-contain drop-shadow-2xl"
                 />
               </div>
             </div>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { DocumentIcon } from "./Icons";
 import { site } from "@/content/site";
 
 export function Header() {
@@ -26,13 +27,19 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <a
+            href={site.sunum.href}
+            download={site.sunum.fileName}
+            className="hidden sm:inline-flex items-center gap-2 rounded-full border border-brand text-brand text-sm font-bold px-5 py-2.5 hover:bg-brand hover:text-white transition"
+          >
+            <DocumentIcon className="w-4 h-4" />
+            {site.sunum.label}
+          </a>
+          <Link
             href={site.satinAl.href}
-            target="_blank"
-            rel="noopener"
             className="hidden sm:inline-flex rounded-full bg-brand text-white text-sm font-bold px-6 py-2.5 shadow-brand hover:bg-brand-dark transition"
           >
             {site.satinAl.label}
-          </a>
+          </Link>
           {/* Mobil menü butonu */}
           <button
             onClick={() => setOpen((o) => !o)}
@@ -60,13 +67,21 @@ export function Header() {
             </Link>
           ))}
           <a
+            href={site.sunum.href}
+            download={site.sunum.fileName}
+            onClick={() => setOpen(false)}
+            className="mt-2 inline-flex items-center justify-center gap-2 rounded-full border border-brand text-brand text-center font-bold px-6 py-3"
+          >
+            <DocumentIcon className="w-4 h-4" />
+            {site.sunum.label}
+          </a>
+          <Link
             href={site.satinAl.href}
-            target="_blank"
-            rel="noopener"
+            onClick={() => setOpen(false)}
             className="mt-2 rounded-full bg-brand text-white text-center font-bold px-6 py-3"
           >
             {site.satinAl.label}
-          </a>
+          </Link>
         </nav>
       )}
     </header>

@@ -14,9 +14,20 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = site.blog.find((p) => p.slug === slug);
+  if (!post) return { title: "Blog | Limon Ruhu" };
   return {
-    title: post ? `${post.title} | Limon Ruhu Blog` : "Blog | Limon Ruhu",
-    description: post?.excerpt,
+    title: `${post.title} | Limon Ruhu`,
+    description: post.excerpt,
+    alternates: { canonical: `/blog/${post.slug}` },
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      url: `/blog/${post.slug}`,
+      type: "article",
+      publishedTime: post.dateISO,
+      images: [{ url: post.cover, width: 1200, height: 675 }],
+      locale: "tr_TR",
+    },
   };
 }
 
@@ -68,8 +79,28 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   const blocks = (post.content ?? []) as unknown as Block[];
   const related = site.blog.filter((p) => p.slug !== slug).slice(0, 2);
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    image: `https://www.limonruhu.com.tr${post.cover}`,
+    datePublished: post.dateISO,
+    author: { "@type": "Organization", name: site.brand.company },
+    publisher: {
+      "@type": "Organization",
+      name: site.brand.name,
+      logo: { "@type": "ImageObject", url: "https://www.limonruhu.com.tr/images/logo.png" },
+    },
+    mainEntityOfPage: `https://www.limonruhu.com.tr/blog/${post.slug}`,
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
       <PageHero title={post.title} subtitle={`${post.date} • ${post.readTime}`} />
       <article className="bg-white py-14">
         <div className="mx-auto max-w-3xl px-4">
@@ -84,9 +115,9 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           <div className="mt-10 rounded-3xl bg-sky-gradient p-6 sm:p-8 text-center">
             <h3 className="text-xl font-black text-ink">Bu lekelere son verin</h3>
             <p className="mt-1 text-muted">Limon Ruhu ile tek üründe detaylı temizlik.</p>
-            <a href={site.satinAl.href} target="_blank" rel="noopener" className="mt-4 inline-block rounded-full bg-brand text-white font-bold px-7 py-3.5 shadow-brand hover:bg-brand-dark transition">
+            <Link href={site.satinAl.href} className="mt-4 inline-block rounded-full bg-brand text-white font-bold px-7 py-3.5 shadow-brand hover:bg-brand-dark transition">
               {site.satinAl.label}
-            </a>
+            </Link>
           </div>
 
           <Link href="/blog" className="mt-10 inline-block text-brand font-semibold hover:text-brand-dark transition">

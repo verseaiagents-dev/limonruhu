@@ -14,7 +14,7 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.limonruhu.com.tr"),
-  title: `${site.brand.name} — ${site.brand.tagline} | ${site.brand.slogan}`,
+  title: `${site.brand.name} | ${site.brand.tagline} | ${site.brand.slogan}`,
   description: site.product.shortDesc,
   keywords: [
     "limon ruhu",
@@ -26,11 +26,11 @@ export const metadata: Metadata = {
     "Nexa Kimya",
   ],
   openGraph: {
-    title: `${site.brand.name} — ${site.brand.slogan}`,
+    title: `${site.brand.name} | ${site.brand.slogan}`,
     description: site.product.shortDesc,
     url: "https://www.limonruhu.com.tr",
     siteName: site.brand.name,
-    images: [{ url: site.heroSlides[0].image, width: 1280, height: 720 }],
+    images: [{ url: "/images/og-limonruhu.jpg", width: 1200, height: 630 }],
     locale: "tr_TR",
     type: "website",
   },

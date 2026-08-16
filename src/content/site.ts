@@ -27,7 +27,7 @@ export const site = {
     instagram: "https://www.instagram.com/limonruhu.com.tr/",
     youtube: "https://www.youtube.com/watch?v=yrCY5XB8OxU",
     companyLegal: "Nexa Kimya Sanayi ve Ticaret Limited Şirketi",
-    addressLine: "Orta Mah. Akavaklar Cad. No: 15 Adapazarı / Sakarya",
+    addressLine: "Orta Mah. Kavaklar Cad. No: 15 Adapazarı / Sakarya",
   },
 
   /** Üst menü (navigasyon) */
@@ -37,14 +37,50 @@ export const site = {
     { label: "Blog", href: "/blog" },
   ],
 
-  /** "Satın Al" butonu hedefi (pazaryeri) */
+  /** "Satın Al" butonu hedefi (site içi talep formu) */
   satinAl: {
     label: "Satın Al",
-    href: "https://www.trendyol.com/limon-ruhu/limonruhu-detayli-temizlik-ilaci-5-lt-p-92802884",
-    links: [
-      { name: "Trendyol", href: "https://www.trendyol.com/limon-ruhu/limonruhu-detayli-temizlik-ilaci-5-lt-p-92802884" },
-      { name: "Hepsiburada", href: "https://www.hepsiburada.com/" },
+    href: "/talep",
+  },
+
+  /**
+   * Satın alma talep formu.
+   * Gelen talepler /api/talep adresine gider ve TALEP_WEBHOOK_URL
+   * env değişkeni tanımlıysa oraya iletilir.
+   */
+  talep: {
+    title: "Satın Alma Talebi",
+    subtitle: "Formu doldurun, ekibimiz en kısa sürede sizinle iletişime geçsin.",
+    intro: "Hangi üründen kaç adet istediğinizi seçin; fiyat ve teslimat detaylarını telefonla netleştirelim.",
+    urunler: [
+      {
+        ad: "Detaylı Temizleyici",
+        aciklama: "Yağ, kir ve leke çözücü",
+        gorsel: "/images/urun-detayli-temizleyici.png",
+      },
+      {
+        ad: "Banyo Temizleyici",
+        aciklama: "Kireç ve pas çözücü",
+        gorsel: "/images/urun-banyo-temizleyici.png",
+      },
     ],
+    talepTipleri: [
+      "Bireysel kullanım",
+      "Bayilik veya toptan alım",
+      "Kurumsal kullanım",
+    ],
+    kvkkMetni: "Verilerimin kullanılmasını kabul ediyorum.",
+    basarili: {
+      baslik: "Talebiniz Alındı",
+      metin: "En kısa sürede sizinle iletişime geçeceğiz. Acil durumlar için Tüketici Danışma Hattımızı arayabilirsiniz.",
+    },
+  },
+
+  /** Perakende satın alma & iş ortaklığı sunumu (PDF) */
+  sunum: {
+    label: "Sunum",
+    href: "/sunum/limon-ruhu-sunum.pdf",
+    fileName: "limon-ruhu-sunum.pdf",
   },
 
   /** Tanıtım videosu */
@@ -59,10 +95,10 @@ export const site = {
       eyebrow: "Antibakteriyel • Çok Yüzeyli • Patentli Formül",
       titleTop: "Leke mi?",
       titleBottom: "Dert etme.",
-      text: "Halıdan koltuğa, banyodan araç içine — en inatçı lekelere tek çözüm.",
+      text: "Halıdan koltuğa, banyodan araç içine en inatçı lekelere tek çözüm.",
       cta: "Satın Al",
       ctaHref: "", // boş = Satın Al (pazaryeri) linkine gider
-      image: "/images/hero-video-still.jpg", // GEÇİCİ — gerçek ürün görseliyle değiştir
+      image: "/images/urun-detayli-temizleyici.png",
     },
     {
       eyebrow: "Tek Üründe Detaylı Temizlik",
@@ -71,7 +107,7 @@ export const site = {
       text: "Antibakteriyel formül, ferah limon kokusu, kusursuz hijyen.",
       cta: "Nerede Kullanılır?",
       ctaHref: "/nerede-kullanilir",
-      image: "/images/hero-video-still.jpg",
+      image: "/images/urun-banyo-temizleyici.png",
     },
   ],
 
@@ -81,8 +117,7 @@ export const site = {
     shortDesc: "Patentli, antibakteriyel, çok yüzeyli detaylı temizlik ilacı.",
     longDesc:
       "Limon Ruhu; halı, koltuk, kumaş, deri, banyo yüzeyleri, beyaz eşya, PVC ve araç içi gibi pek çok yüzeyde kullanılabilen patentli detaylı temizlik ilacıdır. Yüksek performanslı özel formülü inatçı leke ve kirleri çözer; antibakteriyel içeriğiyle yüksek hijyen sağlar ve ardında ferah bir limon kokusu bırakır.",
-    image: "/images/product-temp.jpg",
-    sizes: ["750 ml", "5 Litre", "20 Litre"],
+    image: "/images/urun-detayli-temizleyici.png",
     rating: 4.9,
     reviewCount: 318,
   },
@@ -137,7 +172,7 @@ export const site = {
     { q: "Hangi yüzeylerde kullanılır?", a: "Halı, koltuk, kumaş, deri, banyo yüzeyleri, armatür, beyaz eşya, PVC ve araç içi gibi pek çok yüzeyde güvenle kullanılır." },
     { q: "Renkli kumaşlarda renk atması yapar mı?", a: "Hassas ve renkli kumaşlarda önce görünmeyen küçük bir alanda test etmeniz önerilir." },
     { q: "Antibakteriyel mi?", a: "Evet. Limon Ruhu antibakteriyel içeriğiyle temizlerken yüzeyde yüksek hijyen sağlar." },
-    { q: "Nereden satın alabilirim?", a: "Sayfanın üstündeki 'Satın Al' butonundan Trendyol ve diğer pazaryeri mağazalarımıza ulaşabilirsiniz." },
+    { q: "Nereden satın alabilirim?", a: "Sayfanın üstündeki 'Satın Al' butonuna tıklayarak talep formumuzu doldurabilirsiniz. Ekibimiz fiyat ve teslimat için sizinle iletişime geçer." },
   ],
 
   /**
@@ -155,10 +190,11 @@ export const site = {
       title: "Halı Lekesi Nasıl Çıkar? Şarap, Kahve ve Yağ İçin Adım Adım Rehber",
       excerpt: "Halıya dökülen şarap, kahve ve yağ lekelerini kalıcı hâle gelmeden çıkarmanın püf noktaları ve adım adım yöntemler.",
       date: "10 Haziran 2026",
+      dateISO: "2026-06-10",
       readTime: "5 dk okuma",
-      cover: "/images/hero-video-still.jpg",
+      cover: "/images/blog/blog-hali-lekesi.jpg",
       content: [
-        { type: "p", text: "Halıya dökülen bir kadeh şarap ya da fincan kahve, ilk anda küçük bir kaza gibi görünse de hızlı davranmazsanız kalıcı bir leke bırakabilir. İyi haber: çoğu halı lekesi, doğru yöntem ve doğru ürünle dakikalar içinde çıkar. Bu rehberde en sık karşılaşılan üç lekeyi — şarap, kahve ve yağ — adım adım nasıl çıkaracağınızı anlatıyoruz." },
+        { type: "p", text: "Halıya dökülen bir kadeh şarap ya da fincan kahve, ilk anda küçük bir kaza gibi görünse de hızlı davranmazsanız kalıcı bir leke bırakabilir. İyi haber: çoğu halı lekesi, doğru yöntem ve doğru ürünle dakikalar içinde çıkar. Bu rehberde en sık karşılaşılan şarap, kahve ve yağ lekelerini adım adım nasıl çıkaracağınızı anlatıyoruz." },
         { type: "h2", text: "Altın Kural: Hızlı ve Doğru Müdahale" },
         { type: "p", text: "Leke ne kadar tazeyse o kadar kolay çıkar. Ama acele ederken yapılan en büyük hata lekeyi ovalamaktır. Ovalamak lekeyi halı liflerinin derinine işler ve alanı genişletir." },
         { type: "ul", items: [
@@ -201,18 +237,19 @@ export const site = {
       title: "Banyo Kirecinden Kurtulmanın Yolu: Duşakabin ve Armatür Rehberi",
       excerpt: "Duşakabin camındaki lekeler, armatürdeki matlaşma ve fayans derzindeki kireç için pratik, adım adım temizlik yöntemleri.",
       date: "2 Haziran 2026",
+      dateISO: "2026-06-02",
       readTime: "4 dk okuma",
-      cover: "/images/hero-video-still.jpg",
+      cover: "/images/blog/blog-banyo-kireci.jpg",
       content: [
         { type: "p", text: "Suyun sertliği yükseldikçe banyoda kireç birikmesi kaçınılmaz olur. Duşakabin camındaki beyaz lekeler, armatürlerdeki matlaşma ve derzlerdeki kararma; hem görüntüyü bozar hem de zamanla sökülmesi zorlaşır. Düzenli ve doğru temizlikle banyonuzu ilk günkü parlaklığına döndürebilirsiniz." },
         { type: "h2", text: "Kireç Neden Oluşur?" },
-        { type: "p", text: "Kireç, sudaki kalsiyum ve magnezyum minerallerinin yüzeyde kuruyup birikmesidir. Özellikle damlaların kuruduğu yerlerde — duş camı, batarya çıkışı, lavabo kenarı — hızla görünür hâle gelir." },
+        { type: "p", text: "Kireç, sudaki kalsiyum ve magnezyum minerallerinin yüzeyde kuruyup birikmesidir. Özellikle damlaların kuruduğu duş camı, batarya çıkışı ve lavabo kenarı gibi noktalarda hızla görünür hâle gelir." },
         { type: "h2", text: "Duşakabin Camı" },
         { type: "ol", items: [
           "Cam yüzeyi önce ılık suyla ıslatın.",
           "Limon Ruhu püskürtüp 2-3 dakika bekletin; formülün kireci çözmesine izin verin.",
           "Yumuşak bir sünger veya mikrofiber bezle silin.",
-          "Bol suyla durulayıp cam çektirmeyle (çekpas) kurulayın — leke bırakmaz.",
+          "Bol suyla durulayıp cam çektirmeyle (çekpas) kurulayın; böylece leke kalmaz.",
         ] },
         { type: "tip", text: "Duştan sonra camı her seferinde çektirmeyle kurularsanız kireç birikmesi büyük ölçüde önlenir. Haftada bir Limon Ruhu ile bakım yeterli olur." },
         { type: "h2", text: "Armatür ve Bataryalar" },
@@ -237,8 +274,9 @@ export const site = {
       title: "Araç İçi Detaylı Temizlik: Torpido, Koltuk ve Tavan İpuçları",
       excerpt: "Aracınızın iç mekânını profesyonel sonuç alacak şekilde adım adım nasıl temizlersiniz? Torpido, döşeme ve tavan için pratik rehber.",
       date: "25 Mayıs 2026",
+      dateISO: "2026-05-25",
       readTime: "5 dk okuma",
-      cover: "/images/hero-video-still.jpg",
+      cover: "/images/blog/blog-arac-ici.jpg",
       content: [
         { type: "p", text: "Araç içi, gün boyu toz, ter, yiyecek ve dış kirle temas eden kapalı bir alandır. Düzenli detaylı temizlik hem hijyen hem de aracın değeri için önemlidir. Doğru sırayla ilerlerseniz, oto yıkamaya gitmeden evde profesyonele yakın sonuç alabilirsiniz." },
         { type: "h2", text: "Doğru Sıra: Yukarıdan Aşağıya" },
@@ -276,7 +314,7 @@ export const site = {
 
   footer: {
     about: "Limon Ruhu, Nexa Kimya güvencesiyle üretilen patentli, antibakteriyel detaylı temizlik ilacıdır. Tek üründe çok yüzeyli temizlik.",
-    copyright: "© " + new Date().getFullYear() + " Limon Ruhu — Nexa Kimya. Tüm hakları saklıdır.",
+    copyright: "© " + new Date().getFullYear() + " Limon Ruhu | Nexa Kimya. Tüm hakları saklıdır.",
   },
 };
 
